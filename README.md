@@ -82,6 +82,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Paper][paper] **[NeurIPS 2026, arXiv:2604]** [A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual / Attn`
   - *TL;DR:* Shows that in many looped LMs each layer of the recurrent block converges to its own fixed point, so latent states follow a consistent cycle; attention behavior then stabilizes and each iteration repeats the stages of inference of a feedforward model.
+- ![Preprint][preprint] **[arXiv:2511]** [Correcting Mean Bias in Text Embeddings: A Refined Renormalization with Training-Free Improvements on MMTEB](https://arxiv.org/abs/2511.11041)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Shows that sentence embedding models share a near-constant mean vector in their outputs and projects it out without training, which improves MMTEB classification for all 38 tested models (29 significantly), while full PCA whitening hurts every model.
 - ![Preprint][preprint] **[arXiv:2510]** [Into the Rabbit Hull: From Task-Relevant Concepts in DINO to Minkowski Geometry](https://arxiv.org/abs/2510.08638)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`; `Modality: Vision`
   - *TL;DR:* Proposes the Minkowski Representation Hypothesis, showing that vision transformer tokens form convex mixtures of archetypes rather than purely sparse linear combinations.
@@ -188,6 +191,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Blog][blog] **[Anthropic, 2026-04-02]** [Emotion Concepts and Their Function in a Large Language Model](https://www.anthropic.com/research/emotion-concepts-function) ([Full Paper](https://transformer-circuits.pub/2026/emotions/index.html), [arXiv:2604](https://arxiv.org/abs/2604.07729))
   - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Identifies emotion-concept directions in Claude Sonnet 4.5 and causally tests their effects on reward hacking, blackmail, and sycophancy through activation steering, including interventions on desperation and calm representations.
+- ![Preprint][preprint] **[arXiv:2601]** [DRIFT: Detecting Representational Inconsistencies for Factual Truthfulness](https://arxiv.org/abs/2601.14210)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Trains small probes (3M–37M parameters) on intermediate hidden states to detect hallucinations in parallel with generation at under 0.1% overhead, reaching state-of-the-art AUROC in 10 of 12 settings and transferring across datasets without retraining.
 - ![Paper][paper] **[ICML 2024, arXiv:2401]** [Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models](https://arxiv.org/abs/2401.06102)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Uses the LLM itself to decode its own hidden representations in natural language by patching activations into an inspection prompt.
