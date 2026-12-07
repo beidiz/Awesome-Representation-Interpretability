@@ -369,6 +369,10 @@ If you are new to this area, read these six milestones in order before browsing 
 ## 📊 Part IV: Evaluation, Surveys & Tools
 
 ### Benchmarks & Critical Surveys
+- ![Blog][blog] **[Anthropic, 2026-12-03]** [Interpretability Team Priorities Update](https://transformer-circuits.pub/2026/priorities-update/index.html)
+  - *TL;DR:* Outlines Anthropic's shift toward near- and medium-term AI safety—prioritizing activation decoding for white-box monitoring, behavior root-causing, and localized mechanistic analysis on native components over full-model decomposition.
+- ![Blog][blog] **[OpenAI, 2026-12-03]** [How We Measure Alignment](https://openai.com/index/how-we-measure-alignment/)
+  - *TL;DR:* Details OpenAI's three-pillar alignment measurement framework—static evals, training/deployment monitoring, and adversarial auditing—highlighting how growing eval-awareness limits black-box testing.
 - ![Preprint][preprint] **[arXiv:2611]** [The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438)
   - *TL;DR:* A comprehensive 2026 survey synthesizing modern representation and mechanistic interpretability—from Logit/J-Lens and LatentQA to Transcoders, Model Diffing, and Steering—for AI safety.
 - ![Preprint][preprint] **[arXiv:2610]** [Sparse Autoencoders for Mechanistic Interpretability in NLP: A Critical Survey of Recoverability, Interpretability, and Utility](https://arxiv.org/abs/2610.20139)
@@ -385,6 +389,7 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Establishes a rigorous benchmark comparing SAEs, linear probing, and prompting/fine-tuning baselines on concept detection and model steering.
 
 ### Open-Source Libraries
+- **[2026]** **[neuron-lens (`stdlogits`)](https://github.com/stdlogits/neuron-lens)** — Open catalog and R-Lens / S-Lens toolkit (`stdlogits/rs-lenses`) reading MLP neurons and attention heads across Qwen3 and Gemma 4 (text, vision, and audio) from weights, activations, and token drivers.
 - **[2026]** **[VLMProbe](https://github.com/ubc-tea/vlm-probe)** ([arXiv:2610](https://arxiv.org/abs/2610.33072)) — Unified model-bound interpretability library for VLMs, LLMs, and ViTs, integrating lens readouts (Logit, Tuned, Attention, Jacobian, MJ-Lens, Patchscopes), attention attributions, causal interventions, and SAEs.
 - **[2026]** **[jacobian-lens (`jlens`)](https://github.com/anthropics/jacobian-lens)** — Anthropic's official reference implementation for fitting, applying, and visualizing Jacobian Lenses (J-Lens) on Hugging Face decoder models.
 - **[2024]** **[SAELens](https://github.com/jbloomAus/SAELens)** — End-to-end library for training, analyzing, and evaluating Sparse Autoencoders.
