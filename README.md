@@ -70,6 +70,12 @@ If you are new to this area, read these six milestones in order before browsing 
 *Observing, decomposing, and decoding information encoded in hidden states without altering model behavior.*
 
 ### 1.1 Representation Geometry & Subspaces
+- ![Blog][blog] **[Stanford Hazy Research, 2026-11-25]** [Plato’s Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Fits a closed-form rotation and scale between frozen LLMs, then swaps factual-recall hidden states to test functional interchangeability across models rather than geometric similarity alone.
+- ![Preprint][preprint] **[arXiv:2611]** [Interpretability Is Not Model-Specific](https://arxiv.org/abs/2611.12675)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Transfers refusal directions and correctness/sentiment readouts through residual-stream maps fitted on unlabeled prompts, showing that transfer depends on coverage of the tool’s operating region across 110 model pairs.
 - ![Preprint][preprint] **[arXiv:2610]** [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168) ([Code](https://github.com/d-doshi/platonic.git))
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Models hierarchical shared-abstract vs. surface-specific structure via a Multilingual Random Hierarchy Model and belief propagation, explaining mid-layer cross-lingual similarity, distinguishing geometric similarity from coordinate alignment, and introducing layerwise novelty to isolate newly computed abstract representations.
@@ -105,18 +111,27 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Explains how feature sparsity drives neural networks to pack more features than dimensions in almost-orthogonal directions, causing polysemanticity.
 
 ### 1.2 Neurons, Features & Dictionary Learning
+- ![Preprint][preprint] **[arXiv:2611]** [Sparse-to-Sparse Feature Learning for Cross-Layer Analysis and Steering](https://arxiv.org/abs/2611.33640)
+  - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`
+  - *TL;DR:* Learns sparse codes that predict the next layer’s sparse code, anchored by an output-distribution objective, and evaluates cross-layer correspondence and feature interventions at matched output KL.
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/)
   - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Revisits individual MLP neurons using J-lens readouts, showing that true multi-concept neurons are rarer than assumed and retain consistent meaning.
 - ![Blog][blog] **[Goodfire, 2026-11-17]** [Discovering Neuron Communities in Language Models](https://www.goodfire.com/research/neuron-communities)
   - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Uses large-scale gradient attribution and graph community detection to uncover small, unsupervised groups of MLP neurons (<10 neurons) that are causally necessary and sufficient for behaviors like arithmetic, copying, and grammatical agreement.
+- ![Blog][blog] **[Goodfire, 2026-11-10]** [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis)
+  - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
+  - *TL;DR:* Studies sparsity, causal computational roles, and predictive natural-language neuron descriptions in Qwen3.6-35B-A3B, providing empirical evidence for analyzing native MLP neurons alongside learned feature dictionaries.
 - ![Blog][blog] **[Goodfire, 2026-10-15]** [Neural Networks Are Already Clean](https://already-clean.goodfire.com/)
   - `Regime: Read-Only`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Challenges the assumption that superposition makes individual neurons unreadable, showing that most neurons in modern LLMs (e.g., Qwen3) are already clean and sparse enough to serve as an interpretable basis.
 - ![Preprint][preprint] **[arXiv:2606]** [Diffusion Feature Reconstruction and Attribution for Circuit Tracing](https://arxiv.org/abs/2606.15796)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP`; `Modality: DiT`
   - *TL;DR:* Trains timestep-conditioned transcoders and SAEs on dual-stream DiTs (FLUX.1, SD3.5) to trace cross-layer visual and textual feature circuits.
+- ![Blog][blog] **[Google DeepMind, 2025-12-19]** [Gemma Scope 2: helping the AI safety community deepen understanding of complex language model behavior](https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/)
+  - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual / MLP`
+  - *TL;DR:* Releases SAEs and transcoders across the Gemma 3 family, including tools for instruction-tuned models and cross-layer analysis of multi-step behaviors such as refusals and jailbreaks.
 - ![Paper][paper] **[NeurIPS 2025, arXiv:2506]** [From Flat to Hierarchical: Extracting Sparse Representations with Matching Pursuit (MP-SAE)](https://arxiv.org/abs/2506.03093)
   - `Regime: Read-Only`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Unrolls Matching Pursuit into a sequential SAE encoder (MP-SAE) to extract hierarchical and nonlinearly accessible features.
@@ -146,6 +161,12 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Blog][blog] **[Goodfire, 2026-12-07]** [Frontier safety monitors for Kimi K3.1 Pro](https://www.goodfire.com/research/kimi-k3-1-monitors) ([Code](https://github.com/goodfire-ai/goodfire-monitor), [Probes (gated)](https://huggingface.co/Goodfire/kimi-k3.1-monitors), [Monitor Card](https://static.goodfire.ai/kimi-monitors/goodfire_kimi_monitor_card.pdf))
+  - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Reads layer-48 residual activations with covariance and rolling-max probes to monitor misuse, unauthorized actions, and reward hacking; policy-judge escalation or logging provides runtime oversight without target-weight updates.
+- ![Blog][blog] **[Goodfire, 2026-11-20]** [Interpreting Inkling 2 Mini](https://www.goodfire.com/research/interpreting-inkling-2-mini)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual / MLP / Attn`
+  - *TL;DR:* Decomposes information flow across attention-residual blocks and recurrent loops, identifies coordination through outlier activations, and compares intermediate-state decoding with logit, tuned, Jacobian, and coda lenses.
 - ![Preprint][preprint] **[arXiv:2611]** [Can Latent Reasoning Drive LLM Outputs Without a Trace?](https://arxiv.org/abs/2611.31015)
   - `Regime: Read-Only / Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
   - *TL;DR:* Uses auxiliary hidden-state step prediction to train deeper complete latent reasoning, then applies activation patching to show that hidden objectives can determine answers before visible CoT while evading output-only monitoring.
@@ -179,12 +200,18 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2609]** [Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?](https://arxiv.org/abs/2609.01924)
   - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Extends the J-Lens to looped models via virtual unrolling and finds a workspace in Ouro and Huginn whose access differs: Ouro rebuilds workspace content every loop, while Huginn carries it forward but reads, writes, and ablations act only within a window of about two recurrences.
+- ![Blog][blog] **[Transluce, 2026-08-20]** [Scaling Activation Oracles to Trillion-Parameter Models](https://transluce.org/scaling-activation-oracles)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Trains activation-conditioned oversight assistants at up to 1.1T-parameter scale using layer-matched activation patching and behavior-prediction data, evaluating tasks including coding-agent reward-hacking detection.
 - ![Blog][blog] **[Alignment Forum, 2026-08-05]** [R-lens: Making J-lens More Faithful on Early Layers](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Replaces standard backpropagation with Layer-wise Relevance Propagation (LRP) rules when estimating layer Jacobians, suppressing backward noise compounding and surfacing early-layer concepts missed by J-Lens.
 - ![Blog][blog] **[Anthropic, 2026-07-06]** [A Global Workspace in Language Models (J-Lens, Template Lens & Oracle Lens)](https://www.anthropic.com/research/global-workspace) ([Full Paper](https://transformer-circuits.pub/2026/workspace/))
   - `Regime: Read-Only / Training-Free / Param-Level`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Introduces the Jacobian Lens (J-Lens) to decode verbalizable "global workspace" representations across layers, alongside Template Lens and Oracle Lens for multi-token and complex concept readouts, plus causal steering and counterfactual reflection training.
+- ![Blog][blog] **[Anthropic, 2026-05-07]** [Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations](https://transformer-circuits.pub/2026/nla/index.html) ([Blog](https://www.anthropic.com/research/natural-language-autoencoders), [Code](https://github.com/kitft/natural_language_autoencoders))
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Trains activation verbalizers and reconstructors through a natural-language bottleneck to inspect and edit activation content; explanations support auditing but can confabulate and are costly to produce.
 - ![Blog][blog] **[Anthropic, 2024-04-23]** [Simple Probes Can Catch Sleeper Agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Residual`
   - *TL;DR:* Shows that simple linear probes trained on internal activations can detect backdoored and deceptive "sleeper agent" behaviors with high AUROC.
@@ -194,6 +221,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2601]** [DRIFT: Detecting Representational Inconsistencies for Factual Truthfulness](https://arxiv.org/abs/2601.14210)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Trains small probes (3M–37M parameters) on intermediate hidden states to detect hallucinations in parallel with generation at under 0.1% overhead, reaching state-of-the-art AUROC in 10 of 12 settings and transferring across datasets without retraining.
+- ![Preprint][preprint] **[arXiv:2512]** [Predictive Concept Decoders: Training Scalable End-to-End Interpretability Assistants](https://arxiv.org/abs/2512.15712) ([Blog](https://transluce.org/pcd))
+  - `Regime: Read-Only`; `Target: SAE-Feature / Subspace`; `Site: Residual`
+  - *TL;DR:* Compresses activations into a sparse concept bottleneck that an assistant uses to predict model behavior, surfacing hidden hints, injected concepts, and jailbreak-related information without relying on target self-reports.
 - ![Paper][paper] **[ICML 2024, arXiv:2401]** [Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models](https://arxiv.org/abs/2401.06102)
   - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Uses the LLM itself to decode its own hidden representations in natural language by patching activations into an inspection prompt.
@@ -228,6 +258,9 @@ If you are new to this area, read these six milestones in order before browsing 
 - ![Preprint][preprint] **[arXiv:2606]** [Activation Steering of Video Generation Models via Reduced-Order Optimal Control (LA-LQR)](https://arxiv.org/abs/2606.04775)
   - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual`; `Modality: DiT`
   - *TL;DR:* Formulates video DiT denoising as a finite-horizon dynamical system, using JVP/VJP-estimated linear dynamics and LQR optimal control to compute minimally invasive layer- and timestep-wise safety steering signals.
+- ![Paper][paper] **[NeurIPS 2026, arXiv:2605]** [HyperTransport: Amortized Conditioning of T2I Generative Models](https://arxiv.org/abs/2605.08254) ([Apple](https://machinelearning.apple.com/research/hypertransport-amortized-conditioning))
+  - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Activations`; `Modality: DiT / Multimodal`
+  - *TL;DR:* Trains an optimal-transport hypernetwork to map CLIP concept embeddings to activation-intervention parameters for frozen image generators, amortizing per-concept fitting and enabling continuous, cross-modal concept control.
 - ![Preprint][preprint] **[arXiv:2605]** [Steer Like the LLM: Activation Steering that Mimics Prompting (PSR)](https://arxiv.org/abs/2605.03907)
   - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Designs activation steering vectors that mimic the internal representational shifts of prompting, outperforming prior steering baselines with high coherence.
@@ -251,6 +284,12 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Identifies attention heads with high linear probing accuracy for truthfulness and shifts their activations along truth-correlated directions during inference.
 
 ### 2.2 Selective & Conditional Intervention
+- ![Preprint][preprint] **[arXiv:2612]** [Steering Policies with Emergent Registers (RegiSteer)](https://arxiv.org/abs/2612.01958) ([Project](https://three-bee.github.io/registeer_website/))
+  - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Multimodal / VLA`
+  - *TL;DR:* Identifies action-attended visual register tokens and optimizes test-time residuals on them to steer frozen vision-language-action policies toward Cartesian targets and spatial constraints without weight updates.
+- ![Preprint][preprint] **[arXiv:2611]** [Right Token, Right Time: From Per-Token Gating to Trajectory-Aware Activation Steering](https://arxiv.org/abs/2611.18274)
+  - `Regime: Training-Free`; `Target: SAE-Feature / Direction`; `Site: Residual`
+  - *TL;DR:* Allocates a fixed token-intervention budget using instantaneous feature alignment (CFP) or trajectory-aware PI feedback (CLABS), comparing behavioral control and fluency at matched budgets on two open base models.
 - ![Preprint][preprint] **[arXiv:2611]** [J-Anchor: Defending Against Prefill Attacks via J-Space Selective Refusal Restoration](https://arxiv.org/abs/2611.01342)
   - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual`
   - *TL;DR:* Performs selective, training-free refusal restoration in J-space using pre-attack signals as an anchor to defend against prefill attacks while preserving utility.
@@ -334,12 +373,18 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Introduces Representation Misdirection for Unlearning (RMU), fine-tuning weights to steer hazardous hidden states toward random directions.
 
 ### 3.3 Interpretability-Guided Data Selection
+- ![Preprint][preprint] **[arXiv:2606]** [Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal](https://arxiv.org/abs/2606.12360) ([Blog](https://www.goodfire.com/research/predictive-data-debugging))
+  - `Regime: Param-Level`; `Target: SAE-Feature / Direction`; `Site: Residual / Weights`
+  - *TL;DR:* Uses model-internal concept analyses to predict which behaviors preference data will teach, trace those signals to examples, and reshape data or feature-level learning signals to reduce off-target post-training effects.
 - ![Preprint][preprint] **[arXiv:2605]** [IRDS: Interpretable RLVR Data Selection via Verifier-Coupled Sparse Autoencoder Coverage](https://arxiv.org/abs/2605.28247)
   - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Combines SAE feature coverage with verifier feedback to select challenging yet learnable training problems for RLVR at low cost.
 - ![Paper][paper] **[ACL 2026, arXiv:2604]** [IGDS: From Insight to Action: A Novel Framework for Interpretability-Guided Data Selection in Large Language Models](https://aclanthology.org/2026.acl-long.283/)
   - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Uses SAEs to discover candidate task features, validates them causally via intervention, and selects SFT data activating those features.
+- ![Preprint][preprint] **[arXiv:2602]** [Probe-Based Data Attribution: Discovering and Mitigating Undesirable Behaviors in LLM Post-Training](https://arxiv.org/abs/2602.11079) ([Blog](https://www.goodfire.com/research/probe-based-data-attribution))
+  - `Regime: Param-Level`; `Target: Direction`; `Site: Residual / Weights`
+  - *TL;DR:* Matches activation-difference vectors for behavioral changes and preference pairs to identify problematic training examples, then causally validates mitigation by editing the dataset and rerunning DPO.
 - ![Preprint][preprint] **[arXiv:2502]** [Diversity-driven Data Selection for Language Model Tuning through Sparse Autoencoder](https://arxiv.org/abs/2502.14050)
   - `Regime: Param-Level`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Uses SAE feature activations as a scalable, interpretable measure of dataset diversity to select compact subsets for instruction fine-tuning.
@@ -375,10 +420,14 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Details OpenAI's three-pillar alignment measurement framework—static evals, training/deployment monitoring, and adversarial auditing—highlighting how growing eval-awareness limits black-box testing.
 - ![Preprint][preprint] **[arXiv:2611]** [The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438)
   - *TL;DR:* A comprehensive 2026 survey synthesizing modern representation and mechanistic interpretability—from Logit/J-Lens and LatentQA to Transcoders, Model Diffing, and Steering—for AI safety.
+- ![Preprint][preprint] **[arXiv:2610]** [RealControlBench: A Benchmark for Interpretability-Informed Fine-Grained Control of LLMs and Agents](https://arxiv.org/abs/2610.27295)
+  - *TL;DR:* Evaluates steering across instruction following, agentic tool use, reasoning performance and length, and trajectory-conditioned safety awareness, jointly measuring target control, capability preservation, and robustness.
 - ![Preprint][preprint] **[arXiv:2610]** [Sparse Autoencoders for Mechanistic Interpretability in NLP: A Critical Survey of Recoverability, Interpretability, and Utility](https://arxiv.org/abs/2610.20139)
   - *TL;DR:* Critically synthesizes SAE research across recoverability, semantic interpretability, mechanistic faithfulness, and downstream NLP utility.
 - ![Blog][blog] **[Alignment Forum, 2026-09-22]** WorkspaceBench *(Add Alignment Forum link)*
   - *TL;DR:* Introduces a dedicated benchmark for evaluating multi-token workspace lenses (including J-Lens, Oracle Lens, and Chain Lens) on their faithfulness and ability to recover intermediate verbalizable representations.
+- ![Paper][paper] **[NeurIPS 2026, arXiv:2602]** [Steering Externalities: Benign Activation Steering Unintentionally Increases Jailbreak Risk for Large Language Models](https://arxiv.org/abs/2602.04896) ([IBM blog, 2026-12-04](https://research.ibm.com/blog/a-lightweight-way-to-steer-ai-models-carries-a-hidden-safety-cost))
+  - *TL;DR:* Finds that utility-oriented activation steering can weaken refusal behavior and amplify black-box jailbreaks in the tested models, motivating safety and utility evaluation of each steered configuration.
 - ![Preprint][preprint] **[arXiv:2506]** [Position: Use Sparse Autoencoders to Discover Unknowns](https://arxiv.org/abs/2506.23845)
   - *TL;DR:* Argues that while linear probes and prompting outperform SAEs on known-concept detection and steering, the irreplaceable value of SAEs lies in unsupervised discovery of unknown concepts.
 - ![Blog][blog] **[Google DeepMind, 2025-03-26]** Negative Results for Sparse Autoencoders On Downstream Tasks and Deprioritising SAE Research *(Add Alignment Forum link)*
