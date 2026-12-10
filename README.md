@@ -111,6 +111,12 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Explains how feature sparsity drives neural networks to pack more features than dimensions in almost-orthogonal directions, causing polysemanticity.
 
 ### 1.2 Neurons, Features & Dictionary Learning
+- ![Preprint][preprint] **[arXiv:2612]** [Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations](https://arxiv.org/abs/2612.14001)
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Activations`; `Modality: Vision`
+  - *TL;DR:* Searches fixed subsets of native feature maps in frozen vision encoders and tests them with freshly trained decoders, finding rare, non-unique sparse supports that retain strong segmentation performance without changing the representation basis.
+- ![Preprint][preprint] **[arXiv:2612]** [DiffNeuron: Decoding Latent Differential Knowledge in Vision Foundation Models](https://arxiv.org/abs/2612.14741) ([Repository (code forthcoming)](https://github.com/hongyi-lab/DiffNeuron))
+  - `Regime: Read-Only`; `Target: Neuron / Subspace`; `Site: Residual`; `Modality: Vision`
+  - *TL;DR:* Selects native feature dimensions in frozen vision encoders using labeled differential selectivity, then scores anomalies and changes by sparse reference-observation distances; recurring dimensions are tested for cross-task transfer.
 - ![Preprint][preprint] **[arXiv:2611]** [Sparse-to-Sparse Feature Learning for Cross-Layer Analysis and Steering](https://arxiv.org/abs/2611.33640)
   - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature`; `Site: Residual`
   - *TL;DR:* Learns sparse codes that predict the next layer’s sparse code, anchored by an output-distribution objective, and evaluates cross-layer correspondence and feature interventions at matched output KL.
@@ -243,6 +249,12 @@ If you are new to this area, read these six milestones in order before browsing 
 *Directly manipulating hidden states during the forward pass to steer, ablate, or restore behaviors with zero weight updates.*
 
 ### 2.1 Global Activation Steering & Feature Clamping
+- ![Preprint][preprint] **[arXiv:2612]** [Emotion Activation Steering Across Languages: Shared Geometry, Coherence, Transfer and Side Effects](https://arxiv.org/abs/2612.14333) ([Code](https://github.com/mubtasimahasan/emotion-activation-steering))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Extracts emotion directions from native stories in six languages and tests cross-lingual residual steering, separating shared geometry, low-resource directional coherence, and side effects; refusal preservation uses an added refusal component.
+- ![Preprint][preprint] **[arXiv:2612]** [Activation Steering and the Dynamics of Language Model Sampling](https://arxiv.org/abs/2612.15310) ([Code](https://github.com/MagamedT/steering-dynamics))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Models steered token-frequency dynamics with an ODE for a one-layer transformer without positional encoding, deriving finite-time approximation bounds and strength-dependent equilibria that explain limiting sampling collapse in this setting.
 - ![Blog][blog] **[Anthropic, 2026-11-23]** [Returning to the Neuron Basis for Interpretability, Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/)
   - `Regime: Training-Free`; `Target: Neuron`; `Site: MLP`
   - *TL;DR:* Applies neuron-basis interpretability to practical safety and steering tasks via targeted inference-time MLP neuron interventions.
@@ -284,6 +296,15 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Identifies attention heads with high linear probing accuracy for truthfulness and shifts their activations along truth-correlated directions during inference.
 
 ### 2.2 Selective & Conditional Intervention
+- ![Preprint][preprint] **[arXiv:2612]** [PartKey: Unlocking Part-Level 3D Generation in Structured-Latent Models via Attention Probing](https://arxiv.org/abs/2612.13905)
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Attn / Activations`; `Modality: Multimodal`
+  - *TL;DR:* Reads cross-attention and decoder features with small part probes trained on procedural primitives, then completes 3D parts using reference key/value sharing in a frozen generator without 3D part annotations.
+- ![Preprint][preprint] **[arXiv:2612]** [Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back](https://arxiv.org/abs/2612.14234) ([Project](https://vanlinlin.github.io/instruction-writeback/))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Attn`; `Modality: Multimodal / VLA`
+  - *TL;DR:* Recomputes instruction-versus-neutral differences in image keys and values at each policy call and writes them back at fixed norm, strengthening language control in instruction-infused frozen VLA policies with measurable standard-task costs.
+- ![Preprint][preprint] **[arXiv:2612]** [Steering by Osmosis: Implicit LLM Behavior Steering through Context](https://arxiv.org/abs/2612.14954)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Greedily selects in-context examples using their joint activation shift along a persona vector; selected contexts steer frozen models through ordinary prompting, without writing activations or updating weights.
 - ![Preprint][preprint] **[arXiv:2612]** [Steering Policies with Emergent Registers (RegiSteer)](https://arxiv.org/abs/2612.01958) ([Project](https://three-bee.github.io/registeer_website/))
   - `Regime: Training-Free`; `Target: Direction / Subspace`; `Site: Residual`; `Modality: Multimodal / VLA`
   - *TL;DR:* Identifies action-attended visual register tokens and optimizes test-time residuals on them to steer frozen vision-language-action policies toward Cartesian targets and spatial constraints without weight updates.
@@ -338,6 +359,9 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
 
 ### 3.2 Representation-Guided Fine-Tuning, RL & Unlearning
+- ![Preprint][preprint] **[arXiv:2612]** [MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing](https://arxiv.org/abs/2612.15402)
+  - `Regime: Param-Level`; `Target: Subspace / SAE-Feature`; `Site: Residual / Weights`
+  - *TL;DR:* Fits performance-gap probes on multilingual hidden states, then uses frozen probe scores and a KL anchor for LLM alignment, alternating with high-resource task fine-tuning to improve transfer without indiscriminate language matching.
 - ![Preprint][preprint] **[arXiv:2611]** [Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory](https://arxiv.org/abs/2611.37159) ([Code](https://github.com/ustaomeroglu/RET), [Project](https://ustaomeroglu.github.io/RET/reward-hacking.html))
   - `Regime: Read-Only / Training-Free / Param-Level`; `Target: Subspace`; `Site: Residual / Weights`
   - *TL;DR:* Learns low-dimensional macrostates and dynamics from hidden-state trajectories to detect reward hacking across training updates, suppress it through inference-time steering, and guide reinforcement learning through monitor-based reward shaping.
