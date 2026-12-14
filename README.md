@@ -167,6 +167,9 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Preprint][preprint] **[arXiv:2612]** [Do LLM Agents Know When They Will Fail? Probing Trajectory-Level Outcome Signals in Interactive Decision-Making](https://arxiv.org/abs/2612.09388)
+  - `Regime: Read-Only / Training-Free`; `Target: Direction / Subspace`; `Site: Residual`
+  - *TL;DR:* Decodes trajectory outcomes from residual states across five models on WebShop and ALFWorld; limited activation-patching tests on Qwen2.5-72B in WebShop yield no reward improvement, separating outcome decodability from demonstrated causal control.
 - ![Preprint][preprint] **[arXiv:2612]** [Adaptive-TIR: Mitigating Tool Overuse in Tool-Integrated Reasoning through Latent Knowledge Probing](https://arxiv.org/abs/2612.18312)
   - `Regime: Read-Only`; `Target: Direction`; `Site: Activations`
   - *TL;DR:* Trains a final-input-token hidden-state probe on a frozen backbone to route queries between tool-free and tool-integrated reasoning; uncertain cases use a short draft and entropy cascade, reducing unnecessary policy dispatch in single-turn tasks.
