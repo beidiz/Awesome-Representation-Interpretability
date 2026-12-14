@@ -167,6 +167,12 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* One of the earliest academic demonstrations that dictionary learning via SAEs resolves polysemanticity and uncovers causal features in LLMs.
 
 ### 1.3 Probing & Internal State Decoding
+- ![Preprint][preprint] **[arXiv:2612]** [Adaptive-TIR: Mitigating Tool Overuse in Tool-Integrated Reasoning through Latent Knowledge Probing](https://arxiv.org/abs/2612.18312)
+  - `Regime: Read-Only`; `Target: Direction`; `Site: Activations`
+  - *TL;DR:* Trains a final-input-token hidden-state probe on a frozen backbone to route queries between tool-free and tool-integrated reasoning; uncertain cases use a short draft and entropy cascade, reducing unnecessary policy dispatch in single-turn tasks.
+- ![Preprint][preprint] **[arXiv:2611]** [Evaluating and Improving Natural Language Autoencoders](https://arxiv.org/abs/2611.19507) ([Research blog, Dec 11](https://www.lesswrong.com/posts/MPrF5Smyrkz98vMxB/evaluating-and-improving-natural-language-autoencoders), [Lab update](https://transformer-circuits.pub/2026/december-update/index.html))
+  - `Regime: Read-Only`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Evaluates NLA verbalizations on latent knowledge and auditing tasks, and combines multilayer inputs, context pooling, and factuality supervision to improve an auxiliary explainer; longer reconstruction-reward training can hurt some audits without changing the audited model.
 - ![Blog][blog] **[Goodfire, 2026-12-07]** [Frontier safety monitors for Kimi K3.1 Pro](https://www.goodfire.com/research/kimi-k3-1-monitors) ([Code](https://github.com/goodfire-ai/goodfire-monitor), [Probes (gated)](https://huggingface.co/Goodfire/kimi-k3.1-monitors), [Monitor Card](https://static.goodfire.ai/kimi-monitors/goodfire_kimi_monitor_card.pdf))
   - `Regime: Read-Only`; `Target: Direction / Subspace`; `Site: Residual`
   - *TL;DR:* Reads layer-48 residual activations with covariance and rolling-max probes to monitor misuse, unauthorized actions, and reward hacking; policy-judge escalation or logging provides runtime oversight without target-weight updates.
@@ -296,6 +302,33 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Identifies attention heads with high linear probing accuracy for truthfulness and shifts their activations along truth-correlated directions during inference.
 
 ### 2.2 Selective & Conditional Intervention
+- ![Preprint][preprint] **[arXiv:2612]** [Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2](https://arxiv.org/abs/2612.18975)
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`; `Modality: Video / World Model`
+  - *TL;DR:* Contrasts closed-ring direction with open-curve speed and acceleration representations in frozen V-JEPA 2; spline-based residual edits survive downstream processing and redirect latent forecasts better than linear edits on controlled single-disk videos.
+- ![Preprint][preprint] **[arXiv:2612]** [Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models](https://arxiv.org/abs/2612.18672)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Finds refusal can remain linearly readable while coherent refusal fails beyond trained loop depth; SafeLoop anchors each input’s shallow refusal coordinate at recurrent boundaries, with gains bounded by degeneration and over-refusal.
+- ![Preprint][preprint] **[arXiv:2612]** [When Safety and Task Accuracy Diverge in Language Models with Circuit Breakers](https://arxiv.org/abs/2612.18568) ([Code](https://github.com/Mr-DarkTesla/CircuitUnbreakers-arxiv))
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Activations`
+  - *TL;DR:* Uses gated activation clipping to separate the decision to intervene from the clipping target in circuit-breaker models, exposing cases where harmful compliance rises despite largely retained task accuracy; evaluates safeguard robustness separately from capability.
+- ![Preprint][preprint] **[arXiv:2612]** [Don't Disconnect, Just Redirect: Rotation-Based Residual Steering for Multi-Instance Image Editing](https://arxiv.org/abs/2612.18495)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`; `Modality: DiT / Vision`
+  - *TL;DR:* RoSIE rotates image-token residual-update deviations using reference, instruction, and neighboring-instance anchors, preserving deviation magnitudes while controlling local edits in a single forward pass; attention interactions remain available.
+- ![Preprint][preprint] **[arXiv:2612]** [Language Models Monitor but Avoid Epistemic Uncertainty Mediated by Instruction](https://arxiv.org/abs/2612.18362) ([Code](https://github.com/JianningChen22/LLM_exploration_uncertainty))
+  - `Regime: Read-Only / Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Probes action-value and epistemic-uncertainty directions during bandit decisions, then increases uncertainty-related activations or decreases chosen-value activations to test changes in exploration; establishes a controlled inference-time effect, not policy training.
+- ![Preprint][preprint] **[arXiv:2612]** [ECS: Error-Clustered Steering for Post-Training Correction of Language Models](https://arxiv.org/abs/2612.17915)
+  - `Regime: Training-Free`; `Target: Direction`; `Site: Residual`
+  - *TL;DR:* Clusters residual errors in a PEFT-adapted model’s pooled hidden states, constructs cluster-specific correction directions, and softly routes a sequence-level activation displacement at inference; the adapted backbone stays frozen.
+- ![Preprint][preprint] **[arXiv:2612]** [Harness/Model Co-Design at the Architectural Level via Programmable Latent Context](https://arxiv.org/abs/2612.15697)
+  - `Regime: Training-Free`; `Target: Subspace`; `Site: Residual / Attn / Activations`
+  - *TL;DR:* Trains auxiliary encoders or latent context values that write input embeddings, selected residuals, or layerwise keys and values into a frozen reader, evaluating retrieval, corpus/trajectory compression, and subagent synthesis.
+- ![Preprint][preprint] **[arXiv:2612]** [Thinking is Talking: Looped Transformers Natively Support Latent Communication](https://arxiv.org/abs/2612.16395)
+  - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Residual`
+  - *TL;DR:* Transfers recurrent hidden states directly between instances sharing a frozen looped-model checkpoint, testing cross-depth compatibility and reasoning/token tradeoffs without training communication adapters; compatibility depends on the recurrence interface.
+- ![Preprint][preprint] **[arXiv:2612]** [Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design](https://arxiv.org/abs/2612.16837)
+  - `Regime: Read-Only / Training-Free`; `Target: SAE-Feature / Direction`; `Site: Residual`
+  - *TL;DR:* Probes residual states for generated-heuristic failures and steers algorithm generation with SAE and contrastive directions; exploration/exploitation effects depend on task and dose, and exploitation can worsen the outer search.
 - ![Preprint][preprint] **[arXiv:2612]** [PartKey: Unlocking Part-Level 3D Generation in Structured-Latent Models via Attention Probing](https://arxiv.org/abs/2612.13905)
   - `Regime: Read-Only / Training-Free`; `Target: Subspace`; `Site: Attn / Activations`; `Modality: Multimodal`
   - *TL;DR:* Reads cross-attention and decoder features with small part probes trained on procedural primitives, then completes 3D parts using reference key/value sharing in a frozen generator without 3D part annotations.
@@ -359,6 +392,9 @@ If you are new to this area, read these six milestones in order before browsing 
   - *TL;DR:* Uses causal tracing on hidden states to locate factual recall in mid-layer MLPs, then applies a closed-form rank-one weight update.
 
 ### 3.2 Representation-Guided Fine-Tuning, RL & Unlearning
+- ![Preprint][preprint] **[arXiv:2612]** [Flow Model Post-Training as Representation Distribution Matching](https://arxiv.org/abs/2612.16508) ([Project](https://alan-lanfeng.github.io/FlowRDM-website/), [Code](https://github.com/vita-epfl/FlowRDM))
+  - `Regime: Param-Level`; `Target: Subspace`; `Site: Activations / Weights`; `Modality: DiT / Multimodal`
+  - *TL;DR:* Uses intermediate generator features to match samples to reward-weighted groups, pulls feature-space directions back to samples, and fits flow-model velocity updates; visual experiments explicitly read DiT hidden states.
 - ![Preprint][preprint] **[arXiv:2612]** [MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing](https://arxiv.org/abs/2612.15402)
   - `Regime: Param-Level`; `Target: Subspace / SAE-Feature`; `Site: Residual / Weights`
   - *TL;DR:* Fits performance-gap probes on multilingual hidden states, then uses frozen probe scores and a KL anchor for LLM alignment, alternating with high-resource task fine-tuning to improve transfer without indiscriminate language matching.
@@ -438,6 +474,12 @@ If you are new to this area, read these six milestones in order before browsing 
 ## 📊 Part IV: Evaluation, Surveys & Tools
 
 ### Benchmarks & Critical Surveys
+- ![Preprint][preprint] **[arXiv:2612]** [A Two-Axis Evaluation Metric for Trustworthiness in Sparse Autoencoders for Mechanistic Interpretability](https://arxiv.org/abs/2612.18644)
+  - *TL;DR:* Audits SAE reconstruction/OOD separately from concept decodability in surfaced top-k latents; a recovery-gap on a public SAE shows faithful reconstruction need not preserve a concept in the displayed explanation, without establishing causal feature use.
+- ![Preprint][preprint] **[arXiv:2612]** [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://arxiv.org/abs/2612.17246) ([Resources](https://github.com/muzishen/Awesome-Latent-Knowledge))
+  - *TL;DR:* Surveys latent-knowledge discovery, activation-based elicitation, and cross-model reuse, separating decodability from causal use and elicitation from new learning while assessing donor dependence, retained capabilities, and evidence quality.
+- ![Preprint][preprint] **[arXiv:2612]** [Probe Hygiene: Same Hidden States, Opposite Probe Conclusions](https://arxiv.org/abs/2612.16903) ([Code](https://github.com/keepkeen/probe-hygiene))
+  - *TL;DR:* Audits hidden-state probes with paired prompt interventions, nested configuration selection, and strong text/output baselines, showing that pipeline choices can reverse conclusions from the same representations without establishing causal use.
 - ![Blog][blog] **[Anthropic, 2026-12-03]** [Interpretability Team Priorities Update](https://transformer-circuits.pub/2026/priorities-update/index.html)
   - *TL;DR:* Outlines Anthropic's shift toward near- and medium-term AI safety—prioritizing activation decoding for white-box monitoring, behavior root-causing, and localized mechanistic analysis on native components over full-model decomposition.
 - ![Blog][blog] **[OpenAI, 2026-12-03]** [How We Measure Alignment](https://openai.com/index/how-we-measure-alignment/)
